@@ -200,6 +200,14 @@ def test_bytes_to_string_value_error(protocol_extension, bytes):
         (REGISTRY.find("ip6"), "123.123.123.123"),
         (REGISTRY.find("tcp"), "a"),
         (REGISTRY.find("tcp"), "100000"),
+        # go-multiaddr parses ports with strconv.ParseUint(s, 10, 16), which
+        # rejects "_" grouping, a leading "+", surrounding whitespace and
+        # non-ASCII digits. These must not be silently coerced to a port.
+        (REGISTRY.find("tcp"), "80_80"),
+        (REGISTRY.find("udp"), "+80"),
+        (REGISTRY.find("tcp"), " 80"),
+        (REGISTRY.find("udp"), "\uff11\uff12"),  # escaped fullwidth digits for "12"
+        (REGISTRY.find("tcp"), ""),
         (REGISTRY.find("onion"), "100000"),
         (REGISTRY.find("onion"), "1234567890123456:0"),
         (REGISTRY.find("onion"), "timaq4ygg2iegci7:a"),
