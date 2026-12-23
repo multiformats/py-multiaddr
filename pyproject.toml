@@ -37,7 +37,6 @@ dependencies = [
     "py-multicodec >= 1.1.0",
     "py-multibase >= 2.1.0",
     "py-multihash >= 4.0.0",
-    "trio-typing>=0.0.4",
     "trio>=0.26.0",
     "varint>=1.0.2,<2.0",
 ]
@@ -67,6 +66,7 @@ dev = [
     "ruff",
     "towncrier>=24,<25",
     "tox>=4.10.0",
+    "trio-typing>=0.0.4",
     "twine",
     "types-netaddr",
     "types-psutil",
