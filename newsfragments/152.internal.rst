@@ -1,0 +1,1 @@
+Set tested version floors for ``base58``, ``idna``, ``netaddr``, ``psutil`` and ``varint``, move ``trio-typing`` to the ``dev`` extra, and run CI on pushes to ``master``.
