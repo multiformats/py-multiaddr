@@ -1,0 +1,1 @@
+Reject port strings that are not plain ASCII decimal digits (e.g. ``+80``, ``80_80`` or surrounding whitespace) in ``tcp``, ``udp``, ``dccp`` and ``sctp`` instead of silently coercing them.
